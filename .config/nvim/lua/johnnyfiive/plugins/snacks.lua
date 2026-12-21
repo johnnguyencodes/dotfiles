@@ -8,6 +8,12 @@ return {
       bigfile = { enabled = true },
       dashboard = { enabled = false },
       indent = { enabled = false },
+      -- Image support (kitty graphics protocol: WezTerm, also via tmux
+      -- passthrough). Needs ImageMagick (`magick`) to convert images to PNG.
+      -- Used on demand by johnnyfiive.photo_preview. The generic markdown
+      -- inline-image renderer (`doc`) stays off so nothing renders in
+      -- unrelated markdown files.
+      image = { enabled = true, doc = { enabled = false } },
       input = { enabled = true },
       notifier = {
         enabled = true,
@@ -23,6 +29,9 @@ return {
         }
       }
     }
+
+    -- Photo previews for the metafield editor repo's content/*.md files
+    require('johnnyfiive.photo_preview').setup()
 
     -- Define keybindings
     local Snacks = require('snacks')
